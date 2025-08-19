@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>ĐĂNG KÝ THÔNG TIN POP-MART</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    
+    <style>
+        /* CSS from the original source */
+        @font-face {
+            font-family: myFirstFont;
+            src: url(https://example.com/fonts/MyFont.otf); /* Placeholder font URL */
+        }
+        * {
+            font-family: myFirstFont!important;
+        }
+        .MyCaptcha {
+            background-image: url(https://example.com/images/bgCaptcha_v2.jpg); /* Placeholder image URL */
+            background-size: 100% 100%;
+            text-align: center;
+            padding: 8px 3px;
+            border-radius: 10px;
+            margin-top: -45px;
+            position: absolute;
+            width: 90px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+    <style>
+        ::placeholder {
+            color: #b4b4b4;
+            opacity: 1;
+        }
+        #dvTrungThuong.visible {
+            display: block;
+            animation: gb-popup-scale-tada 1.0s both;
+        }
+        @keyframes gb-popup-scale-tada {
+            0% { transform: scale3d(1, 1, 1); }
+            10%, 20% { transform: scale3d(.9, .9, .9) rotate3d(0, 0, 1, -3deg); }
+            30%, 50%, 70%, 90% { transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, 3deg); }
+            40%, 60%, 80% { transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, -3deg); }
+            100% { transform: scale3d(1, 1, 1); }
+        }
+    </style>
+    <style>
+        #qrcode {
+            width: 100%;
+            height: 120px;
+            margin-top: 0px;
+            text-align: center;
+        }
+    </style>
+
+    <style>
+        /* Custom styles to make the form look better without external CSS */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .ConScreen {
+            width: 100%;
+            max-width: 550px;
+        }
+        .ConFields {
+            padding: 10px;
+            background: #ffffff;
+            overflow: hidden;
+            box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+        .TieuDe {
+            font-size: 28px;
+            font-weight: bold;
+            color: #d11a21;
+            margin-bottom: 20px;
+        }
+        .dvField1 {
+            margin-bottom: 15px;
+        }
+        .myTextBox, .MySelect {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #da253475;
+            color: #121212;
+            background-color: white;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        .MyButton {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #d11a21;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+        .MyButton:hover {
+            background-color: #b0151a;
+        }
+        .form-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .form-popup .form-container {
+            position: relative;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .form-popup .form-container-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+    </style>
+</head>
+<body class="body" style="background: #f2f2f2;">
+    <form method="post" action="./popmart" id="ctl01">
+        <div class="ConScreen">
+            <div id="dvConFields" class="ConFields" style="overflow:hidden;">
+                <div style="padding: 10px;background: #ffffff;overflow: hidden;box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.2);border-radius: 10px;">
+                    <div id="dvLeft" class="dvLeft">
+                        <div>
+                            <img src="https://example.com/images/Logo.jpg" style="width:100%"> </div>
+                    </div>
+                    <div class="dvRight">
+                        <div id="dvConXacNhan" class="ConXacNhan" style="z-index: 9999 !important;position: sticky;">
+                            <div id="dvConXacNhan_Content">
+                                <div class="TieuDe">ĐĂNG KÝ THAM GIA</div>
+                                <div>
+                                    <div class="dvField1">
+                                        <div style="text-align: left;padding-left: 5px;margin-bottom: 3px;font-size: 18px;">Ngày bán hàng/Sales date</div>
+                                        <div>
+                                            <select name="slNgayBanHang" id="slNgayBanHang" onchange="LoadPhien()" class="MySelect">
+                                                <option value="41">21/08/2025</option>
+                                                <option value="42">22/08/2025</option>
+                                                <option value="43">23/08/2025</option>
+                                                <option selected="selected" value="">-- Chọn --</option>
+                                            </select>
+                                        </div>
+                                        <div id="dvGhiChuNgayBanHang" style="text-align: left;padding-left: 10px;margin-top: 3px;font-weight: bold;font-style: italic;font-size: 16px;">MUST HAVE ITEMS</div>
+                                    </div>
+                                    <div class="dvField1">
+                                        <div style="text-align: left;padding-left: 5px;margin-bottom: 3px;font-size: 18px;">Phiên/Session</div>
+                                        <div>
+                                            <select name="slPhien" id="slPhien" class="MySelect">
+                                                <option value="71">session 1 (10:00 - 12:00)</option>
+                                                <option value="72">session 2 (13:30 - 15:30)</option>
+                                                <option value="">-- Chọn --</option>
+                                                <option></option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="dvFields" style="width: 100%;text-align: left; margin-top:15px">
+                                    <div class="dvField1">
+                                        <div style="text-align: left;padding-left: 5px;margin-bottom: 3px;font-size: 18px;">Họ &amp; tên (có dấu)/Full name</div>
+                                        <div>
+                                            <input id="txtHoTen" placeholder="" type="text" class="myTextBox txtField1" style="border: 1px solid #da253475;color: #121212;background-color: white;" autocomplete="off">
+                                        </div>
+                                    </div>
+                                    <div class="dvField1" style="margin-top: 8px;">
+                                        <div style="text-align: left;padding-left: 5px;margin-bottom: 3px;font-size: 18px;">Ngày sinh/Date of birth</div>
+                                        <table style="width:100%;">
+                                            <tbody>
+                                                <tr>
+                                                    <td><input id="txtNgaySinh_Ngay" placeholder="Ngày" type="number" class="myTextBox txtField1" style="border: 1px solid #da253475;color: #121212;background-color: white;width: 80% !important;" autocomplete="off"></td>
+                                                    <td style="padding: 3px;color: #939393;">/</td>
+                                                    <td><input id="txtNgaySinh_Thang" placeholder="Tháng" type="number" class="myTextBox txtField1" style="border: 1px solid #da253475;color: #121212;background-color: white;width: 80% !important;" autocomplete="off"></td>
+                                                    <td style="padding: 3px;color: #939393;">/</td>
+                                                    <td><input id="txtNgaySinh_Nam" placeholder="Năm" type="number" class="myTextBox txtField1" style="border: 1px solid #da253475;color: #121212;background-color: white;width: 80% !important;" autocomplete="off"></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="dvField1" style="margin-top: 8px;">
+                                        <div style="text-align: left;padding-left: 5px;margin-bottom: 3px;font-size: 18px;">Số điện thoại/Phone number</div>
+                                        <div><input id="txtSoDienThoai" placeholder="" type="text" class="myTextBox txtField1" style="border: 1px solid #da253475;color: #121212;background-color: white;" autocomplete="off"></div>
+                                    </div>
+                                    <div class="dvField1" style="margin-top: 8px;">
+                                        <div style="text-align: left;padding-left: 5px;margin-bottom: 3px;font-size: 18px;">Email</div>
+                                        <div><input id="txtEmail" placeholder="" type="text" class="myTextBox txtField1" style="border: 1px solid #da253475;color: #121212;background-color: white;" autocomplete="off"></div>
+                                    </div>
+                                    <div class="dvField1" style="margin-top: 8px;">
+                                        <div style="text-align: left;padding-left: 5px;margin-bottom: 3px;font-size: 18px;">CCCD,Hộ chiếu/ID Card,Passport</div>
+                                        <div><input id="txtCCCD" placeholder="" type="text" class="myTextBox txtField1" style="border: 1px solid #da253475;color: #121212;background-color: white;" autocomplete="off"></div>
+                                    </div>
+                                    <div class="dvField1" style="margin-top: 8px;">
+                                        <table style="font-size: 17px;line-height: 23px;">
+                                            <input id="ckbDongY" type="checkbox" style="width:23px; height:23px">
+                                            <tbody>
+                                                <tr>
+                                                    <td></td>
+                                                    <td style="font-weight: bold;text-align: left;">
+                                                        <div>Tôi đã đọc và đồng ý với <a href="https://popmartstt.com/files/HOT_ITEM_T_C_updated_3_Jul.pdf" target="_blank" style="color: #f89d17;">Thể lệ chương trình</a></div>
+                                                        <div style="margin-top:4px">I have read and agree to the <a href="https://popmartstt.com/files/HOT_ITEM_T_C_updated_3_Jul.pdf" target="_blank" style="color: #f89d17;">Event Terms &amp; Conditions</a></div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="dvField1" style="margin-top: 8px; text-align:left">
+                                        <div id="dvConCaptcha" style="margin-top:10px">
+                                            <table style="width:100%">
+                                                <tbody>
+                                                    <tr>
+                                                        <td id="dvCaptcha" style="width:100px;vertical-align: bottom;">
+                                                            <img src="https://example.com/images/captcha/D9DF9D03E42B174C8D23C4A1C6A90CF1.jpg" style="margin-top: -50px;height: 45px;border-radius: 10px;margin-left: 3px;"> </td>
+                                                        <td style="width: 70px;">
+                                                            <div style="text-align:left;margin-top: -10px;">
+                                                                <input type="text" id="txtCaptcha" placeholder="Nhập captcha (*)" class="myTextBox" style="width: 110px!important;border: 1px solid #da253475;" autocomplete="off">
+                                                            </div>
+                                                        </td>
+                                                        <td style="text-align: left;">
+                                                            <img src="https://example.com/images/iconRefresh.png" style="height: 38px;cursor: pointer;margin-top: -3px; margin-left: 5px;" onclick="LoadCaptcha()"> </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="dvDangKyThamDu" style="text-align: center; padding: 10px; margin-top: 10px;">
+                                    <a id="btDangKyThamGia" onclick="DangKyThamDu()" class="MyButton" style="margin-top: 3px;">Đăng ký</a>
+                                </div>
+                                <div id="dvLoading" style="text-align: center; padding: 10px; margin-top: 5px; display: none;">
+                                    <img src="https://example.com/images/Loading_icon.gif" style="width: 33px;"> </div>
+                            </div>
+                            <div id="dvTaoMaQR" style="display:none">
+                                <input id="txtQRCode" type="text" value="0000" style="width:80%; display:none"><br>
+                                <div id="qrcode"></div>
+                                <div style="text-align: center;margin-top:12%">
+                                    <a id="qrdl" style="font-weight: bold;color: #4b9f4f;font-size: 17px;" download="">Tải mã QR</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-popup" id="dvThongBao" style="display: none;">
+            <div class="form-container" style="background: #ffffff;color: #f94c4c; text-align: center;">
+                <div class="form-container-close">
+                    <img style="width: 19px;cursor: pointer;margin-top: 3px;margin-right: 3px;" src="https://example.com/images/iconClose.png" onclick="CloseThongBao()"> </div>
+                <div id="dvNoiDungThongBao" style="margin-top: 50px; padding: 20px 10px; font-weight: bold; font-size: 18px;">
+                    <div></div>
+                </div>
+            </div>
+        </div>
+    </form>
+    
+    <script>
+        // Placeholder functions for external libraries
+        const $ = {
+            val: (selector, value) => {
+                const el = document.querySelector(selector);
+                if (el) {
+                    if (value !== undefined) el.value = value;
+                    return el.value;
+                }
+            },
+            html: (selector, content) => {
+                const el = document.querySelector(selector);
+                if (el) el.innerHTML = content;
+            },
+            prop: (selector, prop) => {
+                const el = document.querySelector(selector);
+                if (el) return el[prop];
+            },
+            css: (selector, prop, value) => {
+                const el = document.querySelector(selector);
+                if (el) el.style[prop] = value;
+            },
+            hide: (selector) => {
+                const el = document.querySelector(selector);
+                if (el) el.style.display = 'none';
+            },
+            fadeIn: (selector, duration) => {
+                const el = document.querySelector(selector);
+                if (el) el.style.display = 'flex';
+            }
+        };
+
+        // All JavaScript code from the original source
+        function OpenThongBao() {
+            $("#dvThongBao").fadeIn("normal");
+        }
+        function CloseThongBao() {
+            $("#txtCaptcha").val("");
+            $("#dvThongBao").hide();
+            LoadCaptcha();
+        }
+        window.onload = function () {
+            LoadCaptcha();
+        }
+        function LoadCaptcha() {
+            // This function uses an AJAX request to a server endpoint for a real captcha
+            // For this local version, we'll simulate a random captcha.
+            const generateCaptcha = () => {
+                const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+                let result = "";
+                for (let i = 0; i < 5; i++) {
+                    result += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                return result;
+            };
+            $("#dvCaptcha").html(`<div class="MyCaptcha">${generateCaptcha()}</div>`);
+        }
+        function isNumeric(str) {
+            if (typeof str != "string") return false;
+            return !isNaN(str) && !isNaN(parseFloat(str));
+        }
+        function validateEmail(email) {
+            var re = /\S+@\S+\.\S+/;
+            return re.test(email);
+        }
+        var ListValues = "";
+        function DangKyThamDu() {
+            var DongY = $("#ckbDongY").prop('checked');
+            if (DongY == true) {
+                var idNgayBanHang = $("#slNgayBanHang").val().trim().replaceAll("|||", "");
+                var idPhien = $("#slPhien").val().trim().replaceAll("|||", "");
+                var HoTen = $("#txtHoTen").val().trim().replaceAll("|||", "");
+                var NgaySinh_Ngay = $("#txtNgaySinh_Ngay").val().trim().replaceAll("|||", "");
+                var NgaySinh_Thang = $("#txtNgaySinh_Thang").val().trim().replaceAll("|||", "");
+                var NgaySinh_Nam = $("#txtNgaySinh_Nam").val().trim().replaceAll("|||", "");
+                var SoDienThoai = $("#txtSoDienThoai").val().trim().replaceAll("|||", "");
+                var Email = $("#txtEmail").val().trim().replaceAll("|||", "");
+                var CCCD = $("#txtCCCD").val().trim().replaceAll("|||", "");
+                var Captcha = $("#txtCaptcha").val().trim();
+                var currentCaptcha = document.querySelector('.MyCaptcha').innerText.trim();
+                if (idNgayBanHang != "" && idPhien != "" && HoTen != "" && NgaySinh_Ngay != "" && NgaySinh_Thang != "" && NgaySinh_Nam != "" && SoDienThoai != "" && Email != "" && CCCD != "" && Captcha != "") {
+                    if (HoTen.length >= 3) {
+                        var CheckSoDienThoai = false;
+                        if (isNumeric(SoDienThoai) == true) {
+                            var vnf_regex = /((09|03|07|08|05)+([0-9]{8})\b)/g;
+                            if (vnf_regex.test(SoDienThoai) == true) {
+                                CheckSoDienThoai = true;
+                            }
+                        }
+                        if (CheckSoDienThoai == true) {
+                            if (validateEmail(Email)) {
+                                if (Captcha === currentCaptcha) {
+                                     // Success message as a placeholder since the original code makes a server request
+                                     var htmlTB = "<div>Đăng ký thành công!</div><div style='font-style:italic;margin-top: 5px;'>Registration successful!</div>";
+                                     $("#dvNoiDungThongBao").html(htmlTB);
+                                     OpenThongBao();
+                                     LoadCaptcha(); // Reset captcha for the next submission
+                                } else {
+                                     var htmlTB = "<div>Mã xác nhận không hợp lệ!</div><div style='font-style:italic;margin-top: 5px;'>Invalid captcha!</div>";
+                                     $("#dvNoiDungThongBao").html(htmlTB);
+                                     OpenThongBao();
+                                     LoadCaptcha();
+                                }
+                            } else {
+                                var htmlTB = "<div>Email không hợp lệ!</div>";
+                                htmlTB += "<div style='font-style:italic;margin-top: 5px;'>Invalid email!</div>";
+                                $("#dvNoiDungThongBao").html(htmlTB);
+                                OpenThongBao();
+                            }
+                        } else {
+                            var htmlTB = "<div>Số điện thoại không hợp lệ!</div>";
+                            htmlTB += "<div style='font-style:italic;margin-top: 5px;'>Invalid phone number!</div>";
+                            $("#dvNoiDungThongBao").html(htmlTB);
+                            OpenThongBao();
+                        }
+                    } else {
+                        var htmlTB = "<div>Họ tên không hợp lệ!</div>";
+                        htmlTB += "<div style='font-style:italic;margin-top: 5px;'>Invalid name!</div>";
+                        $("#dvNoiDungThongBao").html(htmlTB);
+                        OpenThongBao();
+                    }
+                } else {
+                    var htmlTB = "<div>Bạn chưa nhập đủ thông tin bắt buộc!</div>";
+                    htmlTB += "<div style='font-style:italic;margin-top: 5px;'>You have not entered all required information!</div>";
+                    $("#dvNoiDungThongBao").html(htmlTB);
+                    OpenThongBao();
+                }
+            } else {
+                var htmlTB = "<div>Bạn chưa đồng ý các điều khoản & điều kiện của chương trình!</div>";
+                htmlTB += "<div style='font-style:italic;margin-top: 5px;'>You have not commented on the terms and conditions of the program!</div>";
+                $("#dvNoiDungThongBao").html(htmlTB);
+                OpenThongBao();
+            }
+        }
+        function LoadPhien() {
+            // This function is dependent on server-side logic and cannot be replicated locally
+            // We will add a simple placeholder to demonstrate it's called
+            console.log("LoadPhien was called.");
+        }
+    </script>
+</body>
+</html>
